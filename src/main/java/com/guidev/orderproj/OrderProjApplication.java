@@ -7,6 +7,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import static java.lang.Integer.parseInt;
+
 @SpringBootApplication
 public class OrderProjApplication implements CommandLineRunner {
 
@@ -22,7 +24,12 @@ public class OrderProjApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        Order order = new Order(1034, 150.0, 20.0);
+        int code = Integer.parseInt(System.console().readLine());
+        double basic = Double.parseDouble(System.console().readLine());
+        double discount = Double.parseDouble(System.console().readLine());
+
+
+        Order order = new Order(code, basic, discount);
 
         double total = orderService.total(order);
 
